@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@config "../../tailwind.config.js";
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #0b0d12;
+    --bg-elev: #0f1422;
+    --panel: #121826;
+    --panel-2: #171f32;
+    --stroke: rgba(148, 163, 184, 0.15);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --electric: #4f8bff;
+    --cyan: #5ce6ff;
+    --violet: #8b5cf6;
+    --nav-height: 4rem;
+    --section-inner-py: clamp(1.5rem, 3.4vh, 2.5rem);
+  }
+
+  * {
+    @apply border-slate-800/60;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.snap-portfolio {
+      scroll-snap-type: y proximity;
+    }
+  }
+
+  body {
+    @apply bg-graphite text-slate-100 font-sans antialiased;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(79, 139, 255, 0.35);
+    color: #f8fafc;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(79, 139, 255, 0.05), transparent 42%),
+      radial-gradient(circle at 85% 12%, rgba(92, 230, 255, 0.03), transparent 48%),
+      radial-gradient(circle at 28% 88%, rgba(139, 92, 246, 0.05), transparent 48%);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at top, rgba(0, 0, 0, 0.4), transparent 72%);
+    opacity: 0.3;
+    z-index: -3;
+    pointer-events: none;
+  }
+
+  a {
+    @apply text-slate-200 transition-colors duration-200;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 20, 34, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 18px rgba(92, 230, 255, 0.16),
+      0 0 28px rgba(79, 139, 255, 0.18);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .section-content {
+    @apply mt-6 sm:mt-8;
+  }
+
+  .section-stack {
+    @apply flex min-h-0 flex-1 flex-col justify-center gap-5 sm:gap-6 lg:gap-7;
+  }
+
+  .gpu-layer {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .focus-glow {
+    @apply focus:border-cyan/70 focus:outline-none focus:ring-2 focus:ring-cyan/20;
+  }
+
+  .animate-float {
+    animation: float 18s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 24s ease-in-out infinite;
+  }
+
+  .animate-float-slower {
+    animation: float 30s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@media (max-width: 767px) {
+  html.snap-portfolio {
+    scroll-snap-type: none;
+  }
+
+  .section-frame {
+    scroll-snap-align: none !important;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.snap-portfolio {
+    scroll-snap-type: none;
+  }
+
+  .section-frame {
+    scroll-snap-align: none !important;
+  }
+
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-slower {
+    animation: none;
+  }
+}
